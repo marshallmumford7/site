@@ -15,7 +15,8 @@
   // One continuous wall of ROWS rows. Each folder (group) fills a stretch of
   // every row; where groups meet, each row switches at a slightly different
   // point, like the layers of a lasagna.
-  // Each visit starts at a random group and keeps the folder order from there.
+  // Each pass through the colors takes a few photos from every folder (see
+  // PER_COLOR below); each visit starts at a random color.
   // Photos load a few at a time, in that order; the wall appears once the
   // first screenful is ready and grows as more groups arrive.
   const root = document.querySelector("[data-carousel]");
@@ -33,9 +34,46 @@
   let groups = [...baseSet.querySelectorAll(".cgroup")].filter((g) => g.querySelector("img"));
   if (!groups.length) return;
 
-  // Random starting group, same order after it (wrapping around).
+  // Random starting color, same order after it (wrapping around).
   const start = Math.floor(Math.random() * groups.length);
   groups = groups.slice(start).concat(groups.slice(0, start));
+
+  // Rainbow passes: each pass takes PER_COLOR photos from every color folder,
+  // in folder order. The next pass takes the next photos from each folder, so
+  // photos only repeat once a folder has run out. Each folder starts at a
+  // random photo, so every visit opens with a different mix.
+  const PER_COLOR = Math.max(ROWS, parseInt(root.dataset.perColor, 10) || ROWS);
+  const folders = groups.map((g) => [...g.querySelectorAll("a")]);
+  const nextPhoto = folders.map((list) => Math.floor(Math.random() * list.length));
+  const passes = Math.max(...folders.map((list) => Math.ceil(list.length / PER_COLOR)));
+  const placed = new Set();
+  const chunks = [];
+  for (let pass = 0; pass < passes; pass++) {
+    folders.forEach((list, f) => {
+      const fig = document.createElement("figure");
+      fig.className = "cgroup";
+      const box = document.createElement("div");
+      box.className = "cgroup-box";
+      const take = Math.min(PER_COLOR, list.length);
+      for (let k = 0; k < take; k++) {
+        const a = list[nextPhoto[f] % list.length];
+        nextPhoto[f]++;
+        if (!placed.has(a)) {
+          placed.add(a);
+          box.appendChild(a); // first appearance: the original link
+        } else {
+          const again = a.cloneNode(true); // a repeat, once the folder ran out
+          again.classList.add("is-repeat");
+          again.addEventListener("click", (e) => { e.preventDefault(); a.click(); });
+          box.appendChild(again);
+        }
+      }
+      fig.appendChild(box);
+      chunks.push(fig);
+    });
+  }
+  groups.forEach((g) => g.remove());
+  groups = chunks;
   groups.forEach((g) => { g.hidden = true; baseSet.appendChild(g); });
 
   const wallHeight = () =>

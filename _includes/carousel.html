@@ -1,13 +1,15 @@
 {%- comment -%}
-  Featured carousel. Each folder inside photos/home/featured/ becomes one group
-  in the strip. Folders keep their name order (e.g. 01-white, 02-yellow,
-  03-pink); each visit starts at a random folder and continues in that order.
+  Featured carousel. Each folder inside photos/home/featured/ is one color
+  (e.g. 01-red, 02-orange, 03-yellow). The strip cycles through the colors in
+  folder order, taking carousel_per_color photos (default 3) from each color
+  per pass, then the next photos on the next pass. Each visit starts at a
+  random color.
   Photos load a few at a time (see assets/js/home.js), so they use data-src.
 {%- endcomment -%}
 {%- assign files = site.static_files | where_exp: "f", "f.path contains '/photos/home/featured/'" | sort: "path" -%}
 {%- assign groups = files | group_by_exp: "f", "f.path | remove: f.name" -%}
 {%- if groups.size > 0 -%}
-<div class="carousel" data-carousel data-speed="{{ site.carousel_speed | default: 40 }}">
+<div class="carousel" data-carousel data-speed="{{ site.carousel_speed | default: 40 }}" data-per-color="{{ site.carousel_per_color | default: 3 }}">
   <div class="carousel-track">
     <div class="carousel-set" data-gallery>
     {%- for g in groups -%}
