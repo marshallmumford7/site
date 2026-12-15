@@ -56,9 +56,10 @@
      count and the row for each photo that fill its three rows most evenly, so
      two vertical photos can share a row instead of one being stretched and
      cropped. Each folder starts at a random photo. */
-  const PER_COLOR = Math.max(ROWS, parseInt(root.dataset.perColor, 10) || ROWS);
-  const TARGET = (PER_COLOR / ROWS) * 1.4;   // aimed-for row width per color, in row heights
-  const MAX_TAKE = PER_COLOR + ROWS + 1;     // most photos one color may take per pass
+  // Up to PER_COLOR photos per color per pass (carousel_per_color, default 6).
+  const PER_COLOR = Math.max(ROWS, parseInt(root.dataset.perColor, 10) || 6);
+  const MAX_TAKE = PER_COLOR;                // most photos one color may take per pass
+  const TARGET = PER_COLOR * 0.45;           // aimed-for row width per color, in row heights
   const folders = groups.map((g) => [...g.querySelectorAll("a")]);
   groups.forEach((g) => g.remove());
   groups = [];                               // the blocks of the wall, formed as photos load
