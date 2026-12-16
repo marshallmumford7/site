@@ -26,7 +26,58 @@
      - name: Hailey H.
      - name: Aidan H.
      - name: Delaware State Parks
-     - name: The National Parks Service 
+     - name: The National Parks Service
+      
+ - experience: OTS South Africa
+   trip: ots-south-africa
+   note: Thank you for an amazing semester abroad.
+   people:
+     - name: Liezl R.
+     - name: Siya S. 
+     - name: Siphelele M.
+     - name: Koketso M.
+     - name: Josie P.
+     - name: Emma F.
+     - name: Ian C.
+     - name: Eric N.
+     - name: Griffin
+     - name: Reubin
+     - name: Porter C.
+     - name: Santi T.
+     - name: The Organization for Tropical Studies
+
+ - experience: Cornell
+   trip: cornell
+   note: Thank you for an incredible four years in Ithaca.
+   people:
+     - name: Ryan I.
+     - name: Carlin G.
+     - name: Carrie C.
+     - name: Gabe E.
+     - name: Adam B.
+     - name: Yousef K.
+     - name: Suzanne W.
+     - name: Studio Photography Collective
+     - name: Cornell Fashion Collective
+     - name: The Cornell Birding Club
+
+ - experience: Patagonia
+   trip: patagonia
+   note: Thank you for two fantastic weeks in Argentina.
+   people:
+     - name: Leo C.
+     - name: Simon K.
+     - name: Maria R.
+     - name: Damian
+     - name: Matias S.
+     - name: The Cornell Lab of Ornithology
+
+ - experience: Newfoundland
+   trip: newfoundland
+   note: Thank you for a great trip to the Avalon Peninsula
+   people:
+     - name: Craig M.
+     - name: Robert B.
 
  - experience: Shoals Marine Lab
    trip: shoals-surg
@@ -87,55 +138,3 @@
      - name: Ashley S.
      - name: The Shoals Marine Lab
      - name: The University of New Hampshire
-
-
- - experience: OTS South Africa
-   trip: ots-south-africa
-   note: Thank you for an amazing semester abroad.
-   people:
-     - name: Liezl R.
-     - name: Siya S. 
-     - name: Siphelele M.
-     - name: Koketso M.
-     - name: Josie P.
-     - name: Emma F.
-     - name: Ian C.
-     - name: Eric N.
-     - name: Griffin
-     - name: Reubin
-     - name: Porter C.
-     - name: Santi T.
-     - name: The Organization for Tropical Studies
-
- - experience: Cornell
-   trip: cornell
-   note: Thank you for an incredible four years in Ithaca.
-   people:
-     - name: Ryan I.
-     - name: Carlin G.
-     - name: Carrie C.
-     - name: Gabe E.
-     - name: Adam B.
-     - name: Yousef K.
-     - name: Suzanne W.
-     - name: Studio Photography Collective
-     - name: Cornell Fashion Collective
-     - name: The Cornell Birding Club
-
- - experience: Patagonia
-   trip: patagonia
-   note: Thank you for fantastic two weeks in Argentina.
-   people:
-     - name: Leo C.
-     - name: Simon K.
-     - name: Maria R.
-     - name: Damian
-     - name: Matias S.
-     - name: The Cornell Lab of Ornithology
-
- - experience: Newfoundland
-   trip: newfoundland
-   note: Thank you for trip to the Avalon Peninsula
-   people:
-     - name: Craig M.
-     - name: Robert B.
