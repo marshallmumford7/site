@@ -301,3 +301,92 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .carousel.is-swapping .carousel-track {
     opacity: 0.15;
 }
+
+/* ---------- "You're leaving" popup ---------- */
+.leaving {
+    width: min(32rem, calc(100vw - 2rem));
+    padding: 2rem 1.75rem 1.75rem;
+    border: 0;
+    border-top: 3px solid var(--teal);
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+    .leaving::backdrop {
+        background: rgba(20, 25, 27, 0.55);
+    }
+
+.leaving-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+}
+
+.leaving-text {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+}
+
+.leaving-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.6rem 0 0;
+}
+
+    .leaving-actions .button {
+        cursor: pointer;
+        font-family: var(--sans);
+    }
+/* ---------- "You're leaving" popup ---------- */
+.leaving {
+    width: min(32rem, calc(100vw - 2rem));
+    padding: 2rem 1.75rem 1.75rem;
+    border: 0;
+    border-top: 3px solid var(--teal);
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+    .leaving::backdrop {
+        background: rgba(20, 25, 27, 0.55);
+    }
+
+.leaving-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+}
+
+.leaving-text {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+}
+
+.leaving-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.6rem 0 0;
+}
+
+    .leaving-actions .button {
+        cursor: pointer;
+        font-family: var(--sans);
+    }
+
+/* ---------- "You're leaving" popup ---------- */
+.leaving { width: min(32rem, calc(100vw - 2rem)); padding: 2rem 1.75rem 1.75rem; border: 0; border-top: 3px solid var(--teal); background: var(--paper); color: var(--ink); text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); }
+.leaving::backdrop { background: rgba(20, 25, 27, 0.55); }
+.leaving-title { margin: 0; font-family: var(--serif); font-size: 1.6rem; font-weight: 300; }
+.leaving-text { margin: 0.6rem 0 0; color: var(--muted); }
+.leaving-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.6rem 0 0; }
+.leaving-actions .button { cursor: pointer; font-family: var(--sans); }
