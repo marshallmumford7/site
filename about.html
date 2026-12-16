@@ -49,8 +49,8 @@ permalink: /about/
 
 {% if site.data.thanks and site.data.thanks.size > 0 %}
 <section class="wrap thanks" aria-labelledby="thanks-title">
-  <h2 class="section-title" id="thanks-title">With thanks</h2>
-  <p class="thanks-intro">To the people who taught me, guided me, and shared the field with me.</p>
+  <h2 class="section-title" id="thanks-title">Thank you to...</h2>
+  <p class="thanks-intro">Everyone who has made this journey possible!</p>
 
   {% assign shown = 0 %}
   {% capture stars %}
@@ -58,7 +58,6 @@ permalink: /about/
     <li class="thanks-star">
       <span class="thanks-star-name">{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</span>
       {% if p.role %}<span class="thanks-star-role">{{ p.role }}</span>{% endif %}
-      <span class="thanks-star-where">{{ g.experience }}</span>
     </li>
     {% endif %}{% endfor %}{% endfor %}
   {% endcapture %}
