@@ -1,0 +1,17 @@
+# People to thank, grouped by experience. Shown at the bottom of the About page.
+# Copy the example below, remove the # at the start of each line, and fill it in.
+#
+#   experience: the heading for this group
+#   trip:       optional, the trip's file name (without .md) to link the heading
+#   note:       optional, a short line under the heading
+#   people:     each person's name, with an optional role and link
+#
+# - experience: Shoals Marine Lab
+#   trip: shoals-surg
+#   note: Thank you for an unforgettable summer on Appledore Island.
+#   people:
+#     - name: Full Name
+#       role: Course instructor
+#     - name: Another Name
+#       role: Boat captain
+#       link: https://example.com
