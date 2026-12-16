@@ -51,18 +51,34 @@ permalink: /about/
 <section class="wrap thanks" aria-labelledby="thanks-title">
   <h2 class="section-title" id="thanks-title">With thanks</h2>
   <p class="thanks-intro">To the people who taught me, guided me, and shared the field with me.</p>
+
+  {% assign shown = 0 %}
+  {% capture stars %}
+    {% for g in site.data.thanks %}{% for p in g.people %}{% if p.featured and shown < 3 %}{% assign shown = shown | plus: 1 %}
+    <li class="thanks-star">
+      <span class="thanks-star-name">{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</span>
+      {% if p.role %}<span class="thanks-star-role">{{ p.role }}</span>{% endif %}
+      <span class="thanks-star-where">{{ g.experience }}</span>
+    </li>
+    {% endif %}{% endfor %}{% endfor %}
+  {% endcapture %}
+  {% if shown > 0 %}<ul class="thanks-stars">{{ stars }}</ul>{% endif %}
+
   <div class="thanks-groups">
     {% for g in site.data.thanks %}
     {% assign trip = nil %}{% if g.trip %}{% assign trip = site.galleries | where: "slug", g.trip | first %}{% endif %}
+    {% assign rest = 0 %}{% for p in g.people %}{% unless p.featured %}{% assign rest = rest | plus: 1 %}{% endunless %}{% endfor %}
+    {% if rest > 0 or g.note %}
     <section class="thanks-group">
       <h3>{% if trip %}<a href="{{ trip.url | relative_url }}">{{ g.experience }}</a>{% else %}{{ g.experience }}{% endif %}</h3>
       {% if g.note %}<p class="thanks-note">{{ g.note }}</p>{% endif %}
-      {% if g.people %}
+      {% if rest > 0 %}
       <ul class="thanks-people">
-        {% for p in g.people %}<li>{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if p.role %} <span class="thanks-role">{{ p.role }}</span>{% endif %}</li>{% endfor %}
+        {% for p in g.people %}{% if p.featured %}{% continue %}{% endif %}<li>{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if p.role %} <span class="thanks-role">{{ p.role }}</span>{% endif %}</li>{% endfor %}
       </ul>
       {% endif %}
     </section>
+    {% endif %}
     {% endfor %}
   </div>
 </section>
@@ -87,6 +103,15 @@ permalink: /about/
   .thanks { max-width: calc(60rem + 2 * var(--gutter)); }
   .thanks .section-title { margin-bottom: 1rem; }
   .thanks-intro { margin: 0 auto 2rem; text-align: center; font-family: var(--serif); font-size: 1.1rem; color: var(--muted); }
+  .thanks-stars { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 0; margin: 0 auto 3rem; text-align: center; }
+  .thanks-star { flex: 1 1 14rem; max-width: 20rem; padding: 0 1.5rem; }
+  .thanks-star + .thanks-star { border-left: 1px solid var(--rule); }
+  .thanks-star-name { display: block; font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 300; line-height: 1.15; }
+  .thanks-star-name a { text-decoration: none; }
+  .thanks-star-name a:hover { color: var(--accent); }
+  .thanks-star-role { display: block; margin-top: 0.45rem; color: var(--muted); }
+  .thanks-star-where { display: block; margin-top: 0.35rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  @media (max-width: 700px) { .thanks-star + .thanks-star { border-left: 0; } }
   .thanks-groups { columns: 3 15rem; column-gap: 2.5rem; }
   .thanks-group { break-inside: avoid; margin-bottom: 1.5rem; padding-left: 0.85rem; border-left: 2px solid var(--teal); }
   .thanks-group h3 { margin: 0; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
