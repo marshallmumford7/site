@@ -24,14 +24,14 @@
     {% if pcount > 0 %}<ul class="prints-examples prints-examples-{{ pcount }}" data-gallery>{{ pitems }}</ul>{% endif %}
 
     <div class="prints-text">
-      <p class="prints-lede">Any photo on this site can be printed for your wall.</p>
-      <p>Tell me which photo, the size and finish you'd like, and I'll reply with a quote and options. Each print is checked and prepared by me before it's made.</p>
+      <p class="prints-lede">Interested in getting a copy of something on the site?</p>
+      <p>Reach out! I'm happy to talk about prints. Fill in the info below and send me an email to get started.</p>
 
       {% if site.email %}
       <form class="prints-form" data-print-form data-email="{{ site.email }}">
         <label>
           <span>Which photo?</span>
-          <input name="photo" type="text" required placeholder="e.g. Patagonia, the puma at dawn">
+          <input name="photo" type="text" required placeholder="e.g. Sea otter mother holding its baby">
         </label>
         <div class="prints-row">
           <label>
@@ -49,7 +49,7 @@
         </label>
         <label>
           <span>Anything else? <small>Optional</small></span>
-          <textarea name="notes" rows="3" placeholder="Framing, deadline, gift, more than one print…"></textarea>
+          <textarea name="notes" rows="3" placeholder="Frame? Deadline? Gift? More than one print? Let me know!"></textarea>
         </label>
         <p class="actions"><button class="button" type="submit">Email my print request</button></p>
         <p class="prints-note">This opens your email app with the details filled in, so you can review it before sending.</p>
