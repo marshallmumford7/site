@@ -50,7 +50,7 @@ permalink: /about/
 {% if site.data.thanks and site.data.thanks.size > 0 %}
 <section class="wrap thanks" aria-labelledby="thanks-title">
   <h2 class="section-title" id="thanks-title">With thanks</h2>
-  <p class="thanks-intro">None of these experiences would have happened without the people who taught me, guided me, and shared the field with me.</p>
+  <p class="thanks-intro">To the people who taught me, guided me, and shared the field with me.</p>
   <div class="thanks-groups">
     {% for g in site.data.thanks %}
     {% assign trip = nil %}{% if g.trip %}{% assign trip = site.galleries | where: "slug", g.trip | first %}{% endif %}
@@ -58,10 +58,8 @@ permalink: /about/
       <h3>{% if trip %}<a href="{{ trip.url | relative_url }}">{{ g.experience }}</a>{% else %}{{ g.experience }}{% endif %}</h3>
       {% if g.note %}<p class="thanks-note">{{ g.note }}</p>{% endif %}
       {% if g.people %}
-      <ul>
-        {% for p in g.people %}
-        <li><span class="thanks-name">{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</span>{% if p.role %}<span class="thanks-role">{{ p.role }}</span>{% endif %}</li>
-        {% endfor %}
+      <ul class="thanks-people">
+        {% for p in g.people %}<li>{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if p.role %} <span class="thanks-role">{{ p.role }}</span>{% endif %}</li>{% endfor %}
       </ul>
       {% endif %}
     </section>
@@ -86,16 +84,20 @@ permalink: /about/
   .favorite-trip { margin: 0.8rem 0 0; }
   .favorite-trip a { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; line-height: 2; text-transform: uppercase; color: var(--accent); text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
 
-  .thanks-intro { max-width: 36rem; margin: -1rem auto 2.75rem; text-align: center; font-family: var(--serif); font-size: 1.2rem; line-height: 1.6; color: var(--muted); }
-  .thanks-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2.5rem var(--gutter); }
-  .thanks-group { border-top: 3px solid var(--teal); padding-top: 1.1rem; }
-  .thanks-group h3 { margin: 0; font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
-  .thanks-group h3 a { text-decoration: none; }
-  .thanks-note { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
-  .thanks-group ul { margin-top: 1rem; display: grid; gap: 0.55rem; }
-  .thanks-group li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--rule); }
-  .thanks-name a { text-decoration-color: var(--teal); }
-  .thanks-role { color: var(--muted); font-size: 0.9rem; }
+  .thanks { max-width: calc(60rem + 2 * var(--gutter)); }
+  .thanks .section-title { margin-bottom: 1rem; }
+  .thanks-intro { margin: 0 auto 2rem; text-align: center; font-family: var(--serif); font-size: 1.1rem; color: var(--muted); }
+  .thanks-groups { columns: 3 15rem; column-gap: 2.5rem; }
+  .thanks-group { break-inside: avoid; margin-bottom: 1.5rem; padding-left: 0.85rem; border-left: 2px solid var(--teal); }
+  .thanks-group h3 { margin: 0; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .thanks-group h3 a { text-decoration: none; color: inherit; }
+  .thanks-group h3 a:hover { color: var(--accent); }
+  .thanks-note { margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+  .thanks-people { margin-top: 0.4rem; line-height: 1.55; }
+  .thanks-people li { display: inline-block; max-width: 100%; }
+  .thanks-people li:not(:last-child)::after { content: " · "; color: var(--muted); white-space: pre; }
+  .thanks-people a { text-decoration-color: var(--teal); }
+  .thanks-role { color: var(--muted); font-size: 0.85em; }
 
   @media (prefers-reduced-motion: reduce) { .favorite-show a { transition: none; } }
 </style>
