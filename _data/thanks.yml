@@ -11,10 +11,13 @@
    note: Thank you for the many opportunities at sea and oversanding at Assateague.
    people:
      - name: My Parents
+       role: Receivers of "I made it to my gate" texts
        featured: true
-     - name: HT C.
+     - name: Hugh Thomas C.
+       role: Trusty captain of the MyraHT
        featured: true
      - name: 2012 Chevrolet Silverado 1500 Hybrid
+       role: My "reliable" steed.
        featured: true
      - name: Hugh C.
      - name: Gavin N.
