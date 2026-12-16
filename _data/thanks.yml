@@ -6,12 +6,100 @@
 #   note:       optional, a short line under the heading
 #   people:     each person's name, with an optional role and link
 #
-# - experience: Shoals Marine Lab
-#   trip: shoals-surg
-#   note: Thank you for an unforgettable summer on Appledore Island.
-#   people:
-#     - name: Full Name
-#       role: Course instructor
-#     - name: Another Name
-#       role: Boat captain
-#       link: https://example.com
+ - experience: Delmarva
+   trip: chincoteague
+   note: Thank you for the many opportunities at sea and oversanding at Assateague.
+   people:
+     - name: My Parents
+     - name: HT C.
+     - name: Hugh C.
+     - name: Gavin N.
+     - name: Jason S.
+     - name: Wyatt M.
+     - name: Hailey H.
+     - name: Aidan H.
+     - name: Delaware State Parks
+     - name: The National Parks Service 
+
+ - experience: Shoals Marine Lab
+   trip: shoals-surg
+   note: Thank you for an unforgettable three summers on Appledore Island.
+   people:
+     - name: Mike S.
+     - name: Rebecca A.
+     - name: David B.
+     - name: Sara M.
+     - name: Roger T.
+     - name: Jesse J.
+     - name: Katlyn T.
+     - name: Liz C.
+     - name: Gemma C.
+     - name: Kate L.
+     - name: Kait K.
+     - name: Ben K.
+     - name: Kiersten J.
+     - name: Aimee B.
+     - name: Riley S.
+     - name: Maddie H.
+     - name: Aubry S.
+     - name: Tacy G.
+     - name: Maddie C.
+     - name: Maesie H.
+     - name: Eugene W.
+     - name: Jennifer D.
+     - name: Tom G.
+     - name: Tom 
+     - name: Melanie C.
+     - name: Chris T.
+     - name: Sasha F.
+     - name: Matt L.
+     - name: Nadine L.
+     - name: Jess V.
+     - name: Rachel L.
+     - name: Ryan
+     - name: April B.
+     - name: Amy F.
+     - name: Tanner 
+     - name: Connor H.
+     - name: Zach
+     - name: Carrie  J.
+     - name: The Shoals Marine Lab
+     - name: The University of New Hampshire
+
+
+ - experience: OTS South Africa
+   trip: ots-south-africa
+   note: Thank you for an unforgettable summer on Appledore Island.
+   people:
+     - name: Liezl R.
+     - name: Siphelele M.
+     - name: Koketso M.
+     - name: Josie P.
+     - name: Emma F.
+     - name: Ian C.
+     - name: Syahh 
+     - name: The Organization for Tropical Studies
+
+ - experience: Cornell
+   trip: cornell
+   note: Thank you for an unforgettable summer on Appledore Island.
+   people:
+     - name: Ryan I.
+     - name: Carlin G.
+     - name: Carrie C.
+     - name: Gabe E.
+     - name: Adam B.
+     - name: Yousef K.
+     - name: Studio Photography Collective
+     - name: Cornell Fashion Collective
+     - name: The Cornell Birding Club
+
+ - experience: Patagonia
+   trip: patagonia
+   note: Thank you for an unforgettable summer on Appledore Island.
+   people:
+     - name: Leo C.
+     - name: Simon K.
+     - name: Maria
+     - name: Damian
+     - name: The Cornell Lab of Ornithology
