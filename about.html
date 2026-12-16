@@ -18,11 +18,24 @@ permalink: /about/
 {% if site.data.favorites and site.data.favorites.size > 0 %}
 <section class="wrap favorites" aria-labelledby="favorites-title">
   <h2 class="section-title" id="favorites-title">Favorite creatures</h2>
-  <ul class="favorites-grid" data-gallery>
+  <ul class="favorites-grid">
     {% for c in site.data.favorites %}
     {% assign trip = nil %}{% if c.trip %}{% assign trip = site.galleries | where: "slug", c.trip | first %}{% endif %}
+    {% assign prefix = "/photos/favorites/" | append: c.folder | append: "/" %}
+    {% assign shots = "" | split: "" %}
+    {% assign all = site.static_files | sort: "path" %}
+    {% for f in all %}
+      {% assign dir = f.path | remove: f.name %}
+      {% assign ext = f.extname | downcase %}
+      {% if dir == prefix %}{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".avif" %}{% assign shots = shots | push: f.path %}{% endif %}{% endif %}
+    {% endfor %}
     <li class="favorite">
-      {% if c.photo %}<a class="photo favorite-img" href="{{ c.photo | relative_url }}" data-caption="{{ c.name | escape }}"><img src="{{ c.photo | relative_url }}" alt="{{ c.name | escape }}" loading="lazy" decoding="async"></a>{% endif %}
+      {% if shots.size > 0 %}
+      <div class="favorite-show" data-slides data-gallery>
+        {% for path in shots %}<a class="photo{% if forloop.first %} is-active{% endif %}" href="{{ path | relative_url }}" data-caption="{{ c.name | escape }}"><img data-src="{{ path | relative_url }}" alt="{{ c.name | escape }}" decoding="async"></a>{% endfor %}
+        <noscript><img src="{{ shots[0] | relative_url }}" alt="{{ c.name | escape }}"></noscript>
+      </div>
+      {% endif %}
       <h3>{{ c.name }}</h3>
       {% if c.scientific %}<p class="favorite-sci">{{ c.scientific }}</p>{% endif %}
       {% if c.note %}<p class="favorite-note">{{ c.note }}</p>{% endif %}
@@ -31,6 +44,7 @@ permalink: /about/
     {% endfor %}
   </ul>
 </section>
+<script src="{{ '/assets/js/favorites.js' | relative_url }}" defer></script>
 {% endif %}
 
 {% if site.data.thanks and site.data.thanks.size > 0 %}
@@ -61,9 +75,11 @@ permalink: /about/
 
   .favorites-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.5rem var(--gutter); }
   .favorite { text-align: center; }
-  .favorite-img { display: block; overflow: hidden; background: var(--tile-bg); cursor: zoom-in; }
-  .favorite-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.6s ease; }
-  .favorite-img:hover img { transform: scale(1.03); }
+  .favorite-show { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--tile-bg); }
+  .favorite-show a { position: absolute; inset: 0; opacity: 0; pointer-events: none; cursor: zoom-in; transition: opacity 1.4s ease; }
+  .favorite-show a.is-active { opacity: 1; pointer-events: auto; }
+  .favorite-show img, .favorite-show noscript img { width: 100%; height: 100%; object-fit: cover; }
+  .favorite-show img:not([src]) { visibility: hidden; }
   .favorite h3 { margin: 1.1rem 0 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 300; line-height: 1.2; }
   .favorite-sci { margin: 0.2rem 0 0; font-family: var(--serif); font-style: italic; color: var(--muted); }
   .favorite-note { margin: 0.8rem auto 0; max-width: 22rem; color: var(--muted); line-height: 1.6; }
@@ -81,5 +97,5 @@ permalink: /about/
   .thanks-name a { text-decoration-color: var(--teal); }
   .thanks-role { color: var(--muted); font-size: 0.9rem; }
 
-  @media (prefers-reduced-motion: reduce) { .favorite-img img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .favorite-show a { transition: none; } }
 </style>

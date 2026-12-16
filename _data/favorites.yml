@@ -1,14 +1,23 @@
-# Favorite creatures, shown on the About page in this order (3 or 4 looks best).
-# Copy the example below, remove the # at the start of each line, and fill it in.
+# Favorite creatures on the About page, in this order.
+# Each one cycles through every photo in photos/favorites/<folder>/.
 #
-#   name:       common name, shown large
+#   name:       shown large under the photos
 #   scientific: optional, shown in italics
-#   photo:      path to a photo already on the site
-#   trip:       optional, the trip's file name (without .md) to link "Seen on"
-#   note:       a sentence or two on why it's a favorite
-#
-# - name: Atlantic Puffin
-#   scientific: Fratercula arctica
-#   photo: /photos/trips/shoals-surg/03.jpg
-#   trip: shoals-surg
-#   note: Write a sentence or two here about why this one is a favorite.
+#   folder:     the folder inside photos/favorites/ with this group's photos
+#   note:       optional, a sentence or two on why they're a favorite
+#   trip:       optional, a trip's file name (without .md) for a "Seen on" link
+
+- name: Otters
+  scientific: Lutrinae
+  folder: otters
+  note:
+
+- name: Cetaceans
+  scientific: Cetacea
+  folder: cetaceans
+  note:
+
+- name: Shorebirds
+  scientific: Charadrii
+  folder: shorebirds
+  note:
