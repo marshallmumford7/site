@@ -58,7 +58,9 @@
      - name: Yousef K.
      - name: Suzanne W.
      - name: Studio Photography Collective
+     - org: true
      - name: Cornell Fashion Collective
+     - org: true
      - name: The Cornell Birding Club
 
  - experience: Patagonia
@@ -136,5 +138,8 @@
      - name: Emily E.
      - name: Nick G.
      - name: Ashley S.
+     - name: Grace W.
+     - name: Ida L.
+     - name: Charles R.
      - name: The Shoals Marine Lab
      - name: The University of New Hampshire
