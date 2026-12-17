@@ -73,8 +73,7 @@ permalink: /about/
       {% if g.note %}<p class="thanks-note">{{ g.note }}</p>{% endif %}
       {% if rest > 0 %}
       <ul class="thanks-people">
-        {% assign people = g.people | sort: "name" %}{% for p in people %}{% if p.featured %}{% continue %}{% endif %}<li>{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if p.role %} <span class="thanks-role">{{ p.role }}</span>{% endif %}</li>{% endfor %}
-      </ul>
+        {% assign people = g.people | sort: "name" %}{% for round in (1..2) %}{% for p in people %}{% if p.featured %}{% continue %}{% endif %}{% assign start = p.name | slice: 0, 4 %}{% assign is_org = false %}{% if start == "The " or p.org %}{% assign is_org = true %}{% endif %}{% if round == 1 and is_org %}{% continue %}{% endif %}{% if round == 2 and is_org == false %}{% continue %}{% endif %}<li>{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if p.role %} <span class="thanks-role">{{ p.role }}</span>{% endif %}</li>{% endfor %}{% endfor %}      </ul>
       {% endif %}
     </section>
     {% endif %}
