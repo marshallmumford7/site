@@ -9,8 +9,8 @@ location: Newfoundland, Canada
 date: 2026-10-01
 recent: true
 cover: /photos/trips/newfoundland/unnamed.jpg
-# featured: [04.jpg]
-# captions:
-#   01.jpg: Describe the photo here
+featured: [featured1.jpg]
+captions:
+  featured1.jpg: Local resident of St. Shotts, the boreal woodland caribou.
 ---
 
