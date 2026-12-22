@@ -19,6 +19,12 @@ body_class: home
   </p>
 </section>
 
+<section class="wrap wrap-wide showcase-home">
+  <h2 class="section-title">Showcase</h2>
+  {% include showcase-grid.html rows=2 shuffle=true %}
+  <p class="actions"><a class="button button-quiet" href="{{ '/showcase/' | relative_url }}">See the full showcase</a></p>
+</section>
+
 <section class="featured-work">
   <h2 class="section-title">Featured work</h2>
   {% include carousel.html %}
