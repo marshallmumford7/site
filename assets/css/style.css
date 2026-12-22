@@ -390,3 +390,10 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .leaving-text { margin: 0.6rem 0 0; color: var(--muted); }
 .leaving-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.6rem 0 0; }
 .leaving-actions .button { cursor: pointer; font-family: var(--sans); }
+
+/* ---------- Full-screen viewer: fluid version ---------- */
+.lightbox.lb-fluid { background-color: rgba(0, 0, 0, 0.95); }
+.lightbox.lb-fluid::backdrop { background: transparent; }
+.lb-fluid .lb-stage { touch-action: none; cursor: grab; }
+.lb-fluid .lb-stage:active { cursor: grabbing; }
+.lb-fluid .lb-stage img { will-change: transform; -webkit-user-drag: none; }
