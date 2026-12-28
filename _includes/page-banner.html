@@ -1,0 +1,29 @@
+{%- comment -%}
+  Wide blurred banner with the page's name, shown on every page except the
+  homepage and trip pages. Its photo comes from photos/banners/, named after
+  the page: map.jpg, about.jpg, contact.jpg, showcase.jpg, trips.jpg (any of
+  .jpg .jpeg .png .webp). Otherwise "banner: /photos/..." in a page's front
+  matter picks one, and failing both it uses a homepage slideshow photo.
+  "banner: false" turns it off; "banner_title:" changes the text.
+{%- endcomment -%}
+{%- assign btitle = page.banner_title | default: page.title -%}
+{%- assign bimg = nil -%}
+{%- assign bkey = page.title | slugify | prepend: "/photos/banners/" | append: "." -%}
+{%- for f in site.static_files -%}
+  {%- assign lower = f.path | downcase -%}
+  {%- if lower contains bkey -%}{%- assign bimg = f.path -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- unless bimg -%}{%- assign bimg = page.banner -%}{%- endunless -%}
+{%- unless bimg -%}
+  {%- assign pool = "" | split: "" -%}
+  {%- assign sfiles = site.static_files | where_exp: "f", "f.path contains '/photos/home/slideshow/'" | sort: "path" -%}
+  {%- for f in sfiles -%}
+    {%- assign ext = f.extname | downcase -%}
+    {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".avif" -%}{%- assign pool = pool | push: f.path -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if pool.size > 0 -%}{%- assign pick = btitle.size | modulo: pool.size -%}{%- assign bimg = pool[pick] -%}{%- endif -%}
+{%- endunless -%}
+<div class="page-banner">
+  {% if bimg %}<img class="page-banner-img" src="{{ bimg | relative_url }}" alt="" fetchpriority="high">{% endif %}
+  <h1 class="page-banner-title">{{ btitle }}</h1>
+</div>
