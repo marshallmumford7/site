@@ -45,17 +45,25 @@
     };
 
     // Lay out the loaded photos (in order) into rows that fill the width.
+    // Rows vary in height, and every few rows one landscape photo gets a row
+    // of its own, centered with space around it, so the page doesn't read as a grid.
     let full = false;
     function layout() {
       const W = grid.clientWidth;
       if (!W) return;
-      const H = W < 640 ? 160 : W < 1000 ? 230 : 290; // target row height
-      let row = [], rows = 0, count = 0;
+      const G = W < 640 ? 8 : W < 1000 ? 12 : 18;
+      grid.style.columnGap = G + "px";
+      grid.style.rowGap = Math.round(G * 1.6) + "px";
+      const heights = W < 640 ? [170, 150, 190] : W < 1000 ? [250, 215, 275] : [360, 300, 400, 320];
+      const solos = !maxRows && W >= 640; // standout photos on the full page only
+      let row = [], rows = 0, rowIdx = 0, sinceSolo = 0;
       full = false;
-      const place = (list, h, show) => {
+      const reset = (li) => { li.classList.remove("is-solo"); li.style.marginLeft = li.style.marginRight = ""; };
+      const place = (list, h, fillRow) => {
         let used = 0;
         list.forEach((li, i) => {
-          const w = i === list.length - 1 && show === "fill" ? W - GAP * (list.length - 1) - used : Math.floor(ratio(li) * h);
+          reset(li);
+          const w = i === list.length - 1 && fillRow ? W - G * (list.length - 1) - used : Math.floor(ratio(li) * h);
           li.style.width = w + "px";
           li.style.height = Math.round(h) + "px";
           li.hidden = false;
@@ -65,20 +73,37 @@
       for (const li of items) {
         const r = ratio(li);
         if (!r || (maxRows && rows >= maxRows)) { li.hidden = true; continue; }
+        if (solos && !row.length && sinceSolo >= 3 && r >= 1.3) {
+          const h = Math.min(W / r, window.innerHeight * 0.72);
+          const w = Math.floor(r * h);
+          reset(li);
+          li.classList.add("is-solo");
+          li.style.width = w + "px";
+          li.style.height = Math.round(h) + "px";
+          const left = Math.floor((W - w) / 2);
+          li.style.marginLeft = left + "px";
+          li.style.marginRight = W - w - left + "px";
+          li.hidden = false;
+          rows++;
+          sinceSolo = 0;
+          continue;
+        }
+        const H = heights[rowIdx % heights.length];
         row.push(li);
-        count++;
         const sum = row.reduce((s, x) => s + ratio(x), 0);
-        if (sum * H + GAP * (row.length - 1) >= W) {
-          place(row, (W - GAP * (row.length - 1)) / sum, "fill");
+        if (sum * H + G * (row.length - 1) >= W) {
+          place(row, (W - G * (row.length - 1)) / sum, true);
           row = [];
           rows++;
+          rowIdx++;
+          sinceSolo++;
           if (maxRows && rows >= maxRows) full = true;
         }
       }
       if (row.length) {
         const allLoaded = items.every((li) => ratio(li) || li.dataset.failed);
         if (maxRows) row.forEach((li) => (li.hidden = true)); // previews show complete rows only
-        else if (allLoaded) place(row, H, "natural");
+        else if (allLoaded) place(row, heights[rowIdx % heights.length], false);
         else row.forEach((li) => (li.hidden = true)); // wait until the row can be filled
       }
       grid.classList.add("is-ready");

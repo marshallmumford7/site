@@ -1,5 +1,6 @@
 /* ---------- Showcase ---------- */
 .showcase { display: flex; flex-wrap: wrap; gap: 6px; }
+.showcase-page .showcase { max-width: 76rem; margin-inline: auto; }
 .showcase li { flex: none; }
 .showcase li[hidden] { display: none; }
 .showcase .photo { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background: var(--tile-bg); }
