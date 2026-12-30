@@ -14,19 +14,14 @@ body_class: home
   <h1>Hi, I'm Marshall</h1>
   <p>I'm a self-taught photographer from Delaware studying ecology at Cornell. My work always comes back to wildlife, above and below the water.</p>
   <p class="actions">
-    <a class="button" href="{{ '/home/trips/' | relative_url }}">View portfolio</a>
+    <a class="button" href="{{ '/home/showcase/' | relative_url }}">View portfolio</a>
     <a class="button button-quiet" href="{{ '/about/' | relative_url }}">About me</a>
   </p>
 </section>
 
-<section class="wrap wrap-wide showcase-home">
-  <h2 class="section-title">Showcase</h2>
-  {% include showcase-grid.html rows=2 shuffle=true %}
-  <p class="actions"><a class="button button-quiet" href="{{ '/showcase/' | relative_url }}">See the full showcase</a></p>
-</section>
 
 <section class="featured-work">
-  <h2 class="section-title">Featured work</h2>
+  <h2 class="section-title"></h2>
   {% include carousel.html %}
 </section>
 
@@ -41,15 +36,6 @@ body_class: home
 
 <section class="mosaic-section">
   {% include photos.html folder="home/mosaic" class="mosaic" alt="Photograph by Marshall Mumford" %}
-</section>
-
-<section class="wrap closing" id="contact">
-  <h2 class="section-title">Contact</h2>
-  <p>Questions about a photo, prints, or working together? I'd love to hear from you.</p>
-  <p class="actions">
-    <a class="button" href="{{ '/contact/' | relative_url }}">Get in touch</a>
-    <a class="button button-quiet" href="{{ '/contact/#prints' | relative_url }}">Order a print</a>
-  </p>
 </section>
 
 <section class="instagram">
